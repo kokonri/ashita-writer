@@ -1,0 +1,25 @@
+node_modules/
+dist/
+release*/
+test-output/
+build-cache/
+test-output-smoke.png
+*.log
+.DS_Store
+
+# Local secrets / environment files must never be committed.
+.env
+.env.*
+!.env.example
+secrets.json
+settings.json
+*.pem
+*.key
+
+# Internal delivery screenshots (keep only images referenced by README.md).
+docs/screenshots/*.png
+!docs/screenshots/welcome.png
+!docs/screenshots/writing.png
+!docs/screenshots/characters.png
+!docs/screenshots/chapter-illustration.png
+!docs/screenshots/chapter-illustration-saved.png

@@ -1,0 +1,75 @@
+{
+  "name": "ashita-writer",
+  "productName": "次日阿茜塔",
+  "version": "1.6.2",
+  "description": "次日阿茜塔 —— 暗色沉浸式中文小说写作台，支持分卷章节、自动排版、锁定角色档案、打字机音效、网易云音乐开关、AI 扩写、角色人设图与联动人设图的章节插图。",
+  "author": "Ashita",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0",
+    "lucide-react": "^1.97.0",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "vite": "^8.4.6"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "start": "electron .",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "npm run build && node tests/e2e.mjs",
+    "test:features": "npm run build && node tests/e2e-expand-portrait.mjs",
+    "test:agnes": "npm run build && node tests/e2e-agnes.mjs",
+    "test:illustration": "npm run build && node tests/e2e-illustration.mjs",
+    "test:reminders": "npm run build && node tests/e2e-reminders.mjs",
+    "test:location": "npm run build && node tests/e2e-location.mjs",
+    "test:migration": "node tests/e2e-migration.mjs",
+    "test:visual": "node tests/visual-check.mjs",
+    "test:all": "npm test && npm run test:e2e && node tests/e2e-expand-portrait.mjs && node tests/e2e-agnes.mjs && node tests/e2e-illustration.mjs && node tests/e2e-reminders.mjs && node tests/e2e-location.mjs && node tests/e2e-migration.mjs && node tests/visual-check.mjs",
+    "pack": "npm run build && electron-builder --win dir --x64"
+  },
+  "build": {
+    "appId": "com.ashita.writer",
+    "productName": "次日阿茜塔",
+    "asar": true,
+    "npmRebuild": false,
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release-output",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "extraFiles": [
+      {
+        "from": "免责声明.txt",
+        "to": "免责声明.txt"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": true,
+      "signExecutable": false
+    }
+  }
+}
